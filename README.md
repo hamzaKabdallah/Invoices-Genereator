@@ -40,6 +40,27 @@ http://localhost:4200/
 
 The app refreshes automatically when you change source files.
 
+## Firebase configuration
+
+InvoiceForge supports syncing data to Firebase Firestore. If you want cloud storage instead of browser Local Storage, follow these steps:
+
+1. Go to the Firebase Console: https://console.firebase.google.com/
+2. Create a new project or open an existing one.
+3. Add a web app to the Firebase project.
+4. Enable **Cloud Firestore** and allow read/write access for collections `products` and `invoices` (for development/test mode).
+5. Copy the Firebase web config values and paste them into the app's Database Configuration form.
+
+Required fields:
+
+- `apiKey`
+- `authDomain`
+- `projectId`
+- `storageBucket`
+- `messagingSenderId`
+- `appId`
+
+Once saved, the app will connect to Firestore and sync invoices and products automatically.
+
 ## Project structure
 
 Key folders:
