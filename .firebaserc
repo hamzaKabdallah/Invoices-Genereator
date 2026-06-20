@@ -1,0 +1,19 @@
+{
+  "projects": {
+    "default": "invoices-88091"
+  },
+  "targets": {
+    "invoices-88091": {
+      "hosting": {
+        "invoices-88091": {
+          "public": "dist/bishtawi",
+          "ignore": [
+            "firebase.json",
+            "**/.*",
+            "**/node_modules/**"
+          ]
+        }
+      }
+    }
+  }
+}

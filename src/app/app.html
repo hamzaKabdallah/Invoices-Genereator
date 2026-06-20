@@ -1,0 +1,70 @@
+<div class="app-layout">
+  
+  <!-- Navigation Header (Hidden during printing) -->
+  <header class="app-header no-print">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">MS Billing Manager</span>
+      </div>
+    </div>
+    
+    <nav class="nav-tabs">
+      <button 
+        class="nav-tab-btn" 
+        [class.active]="activeTab() === 'creator'" 
+        (click)="setTab('creator')"
+      >
+        <span class="tab-icon">📝</span>
+        <span class="tab-text">Invoice Creator</span>
+      </button>
+      <button 
+        class="nav-tab-btn" 
+        [class.active]="activeTab() === 'catalog'" 
+        (click)="setTab('catalog')"
+      >
+        <span class="tab-icon">📦</span>
+        <span class="tab-text">Products Catalog</span>
+      </button>
+      <button 
+        class="nav-tab-btn" 
+        [class.active]="activeTab() === 'history'" 
+        (click)="setTab('history')"
+      >
+        <span class="tab-icon">📂</span>
+        <span class="tab-text">Invoice History</span>
+      </button>
+      <button 
+        class="nav-tab-btn" 
+        [class.active]="activeTab() === 'settings'" 
+        (click)="setTab('settings')"
+      >
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-text">DB Settings</span>
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <div class="db-status" [class.connected]="dbService.isFirebaseConnected()">
+        <span class="status-dot"></span>
+        <span class="status-text">
+          {{ dbService.isFirebaseConnected() ? 'Firebase Live' : 'Local Mode' }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main class="app-content animate-fade-in">
+    @if (activeTab() === 'creator') {
+      <app-invoice-creator></app-invoice-creator>
+    } @else if (activeTab() === 'catalog') {
+      <app-product-manager></app-product-manager>
+    } @else if (activeTab() === 'history') {
+      <app-invoice-history (loadInvoice)="onLoadInvoice($event)"></app-invoice-history>
+    } @else if (activeTab() === 'settings') {
+      <app-db-config></app-db-config>
+    }
+  </main>
+
+</div>
